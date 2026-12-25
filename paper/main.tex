@@ -105,7 +105,7 @@ This section restates what we need from \cite[Section~2]{G}. From here to the en
 \smallskip
 The four-sign rule is often used to replace a point. For example, if a cup ends in $w,x,a$ and $x<a<b$ with $[x,a,b]$ positive, then $[w,x,b]$ is positive, and $b$ can replace $a$ as the last point of the cup. Similarly, if a cup ends in $w,x,a$ and $x<b<a$ with $[x,b,a]$ negative, then $[w,x,b]$ is positive and again $b$ can replace $a$. The same holds for caps with opposite signs, and in the reversed order.
 
-For $x<y$ let $I(x,y)$ and $D(x,y)$ be the largest numbers of edges in a cup and in a cap of $Q$ whose last edge is $xy$. Let $O(x,y)$ and $W(x,y)$ be the corresponding numbers for cups and caps whose first edge is $xy$. Then
+For $x<y$ let $I(x,y)$ and $D(x,y)$ be the largest numbers of edges in a cup and in a cap of $Q$ whose last edge is $xy$. Let $O(x,y)$ and $W(x,y)$ be the corresponding numbers for cups and caps whose first edge is $xy$. We call $I$ and $O$ \emph{cup ranks} and $D$ and $W$ \emph{cap ranks}. Then
 \begin{equation}\label{sums}
 I(x,y)+O(x,y)\le6,\qquad D(x,y)+W(x,y)\le5 .
 \end{equation}
@@ -198,7 +198,7 @@ Suppose that Theorem~\ref{main} is false for $Q$. Among all families $F$ of six-
 \noindent\textup{(vi)} The labels of $F$ are among $11,21,22,31,32,33$. So $a,b\le6$.
 \end{lemma}
 \begin{proof}
-(i) is the choice of $F$, and (iii) follows from it because $N(G)\le N$. For (ii) remove one member. The rest is empty or has a transversal of at most $N+1$ points by (i), and one more point meets the removed member. For (iv) suppose that $|P|$ points meet all members that use a label in $P$. The other members use at most $N-|P|$ labels. If there are none, then $\tau(F)\le|P|<N$. Otherwise they form a proper subfamily, because every label in $P$ is used, and $\tau(F)\le|P|+(N-|P|)+1=N+1$. Both contradict (ii). With $|P|=1$ this gives (v). By (v) and Lemma~\ref{equal} all second digits are positive, which gives (vi).
+(i) is the choice of $F$, and (iii) follows from it because $N(G)\le N$. For (ii) remove one member. The rest is empty or has a transversal of at most $N+1$ points by (i), and one more point meets the removed member. For (iv) suppose that $|P|$ points meet all members that use a label in $P$. The other members use at most $N-|P|$ labels. If there are none, then $\tau(F)\le|P|<N$. Otherwise they form a proper subfamily, because every label in $P$ is used, and $\tau(F)\le|P|+(N-|P|)+1=N+1$. Both contradict (ii). As $N\ge2$, we may take $|P|=1$, and this gives (v). By (v) and Lemma~\ref{equal} all second digits are positive, which gives (vi).
 \end{proof}
 
 A point is \emph{live} if it lies on a member of $F$. Let $x$ and $p$ be the first and the last live point. Then $x$ is a start and $p$ is an end. An inner upper point of the set of live points is called a \emph{corner}. So if $H$ is a corner, then $[i,H,j]$ is negative for all live $i<H<j$. By the chord property no six-cup with live endpoints has $H$ strictly between its endpoints. So a member of $F$ lies strictly to the left of $H$, or strictly to the right, or it ends at $H$, or it starts at $H$. We call $H$ a \emph{split} if some member lies strictly to the left and some member strictly to the right.
@@ -312,7 +312,7 @@ This is proved in \cite{G}. The bound $k',l'\le4$ is \cite[Proposition~8]{G}, on
 \begin{proposition}\label{inclusive}
 Let $m\in\{0,1\}$ and let a selection consist of $k$ left paths, $l$ right paths, $1\le k,l\le4$, and one more path that ends at $H$ or starts at $H$. Then the selection has at least $k+l+m$ labels.
 \end{proposition}
-Here ``selection'' means that the additional path together with the strict paths on its side satisfies (1), (2) and the sorting. This is proved by $47$ formulas. Each of them says that a selection of this kind with at most $k+l+m-1$ labels does not exist.
+Here ``selection'' means that the additional path together with the strict paths on its side satisfies (1), (2) and the sorting described in (e) below. This is proved by $47$ formulas. Each of them says that a selection of this kind with at most $k+l+m-1$ labels does not exist.
 
 For $m=0$ and $k=l=1$ nothing is to be proved, since there are always two labels. For $m=0$ we may reflect and assume $k\ge l$. There are six pairs with $k>l$, each with two possible roles of $H$, and three pairs $k=l\ge2$, where by reflection the additional path ends at $H$. This gives $15$ formulas. For $m=1$ we do not reflect, because $A$ is on the left. There are $16$ pairs $(k,l)$ and two roles of $H$, which gives $32$ formulas.
 
@@ -386,43 +386,43 @@ By Corollary~\ref{hascorner} there is a corner $H$, and by Proposition~\ref{nosp
 \begin{proposition}\label{outer}
 After a reflection of $Q$ one of the following holds.
 
-\noindent$d=1$: The point $H$ is the only corner. One member $A$ of $F$ runs from $x$ to $H$. All other members lie strictly to the right of $H$, and $[H,i,p]$ is positive for all live $i$ with $H<i<p$.
+\noindent$\delta=1$: The point $H$ is the only corner. One member $A$ of $F$ runs from $x$ to $H$. All other members lie strictly to the right of $H$, and $[H,i,p]$ is positive for all live $i$ with $H<i<p$.
 
-\noindent$d=2$: There are exactly two corners $H<Y$. One member $A$ runs from $x$ to $H$ and one member $A'$ from $Y$ to $p$. All other members lie strictly between $H$ and $Y$, and $[H,i,Y]$ is positive for all live $i$ with $H<i<Y$.
+\noindent$\delta=2$: There are exactly two corners $H<Y$. One member $A$ runs from $x$ to $H$ and one member $A'$ from $Y$ to $p$. All other members lie strictly between $H$ and $Y$, and $[H,i,Y]$ is positive for all live $i$ with $H<i<Y$.
 \end{proposition}
 \begin{proof}
 Reflect so that the members not containing $H$ lie strictly to the right of $H$. There are live points before $H$, and a member through such a point ends at $H$. Let $A$ be one such member, and let $F'$ consist of $A$ and all members strictly to the right of $H$. As $H$ meets all other members, the members strictly to the right need at least $N+1$ points. They are disjoint from $A$, so $\tau(F')\ge N+2$, and $F'=F$ by Lemma~\ref{min}(iii). The first point of $A$ is $x$.
 
 Suppose that there is another corner $Y$. It is not between $x$ and $H$, since $A$ would run across it. So $Y>H$, and $A$ lies strictly to the left of $Y$. By Proposition~\ref{nosplit} no member lies strictly to the right of $Y$. The argument above, reflected, shows that exactly one member $A'$ has points after $Y$, that it runs from $Y$ to $p$, and that all others lie strictly to the left of $Y$. A third corner would lie between $H$ and $Y$ by the same reasoning, and it would be a split because of $A$ and $A'$.
 
-It remains to prove the claims on signs. For $d=1$ no corner lies between the corner $H$ and the last live point $p$. For $d=2$ no corner lies between the corners $H$ and $Y$. So Lemma~\ref{innerupper}(ii), applied to the set of live points, shows that $[H,i,p]$ and $[H,i,Y]$, respectively, are positive for the live points $i$ in between.
+It remains to prove the claims on signs. For $\delta=1$ no corner lies between the corner $H$ and the last live point $p$. For $\delta=2$ no corner lies between the corners $H$ and $Y$. So Lemma~\ref{innerupper}(ii), applied to the set of live points, shows that $[H,i,p]$ and $[H,i,Y]$, respectively, are positive for the live points $i$ in between.
 \end{proof}
 
-We use the notation of Proposition~\ref{outer} from now on. We call $A$, and $A'$ when $d=2$, \emph{isolated}: their points lie on no other member. In the network the points of $A$ carry only the path $A$. So the selection of Proposition~\ref{quota}, which has a path that starts at $x$, contains $A$ itself. When $d=2$ it also contains $A'$. Sorting does not change $A$ or $A'$, because all other paths lie strictly on one side of each of them, and no inversion involves their starts or ends.
+We use the notation of Proposition~\ref{outer} from now on. We call $A$, and $A'$ when $\delta=2$, \emph{isolated}: their points lie on no other member. In the network the points of $A$ carry only the path $A$. So the selection of Proposition~\ref{quota}, which has a path that starts at $x$, contains $A$ itself. When $\delta=2$ it also contains $A'$. Sorting does not change $A$ or $A'$, because all other paths lie strictly on one side of each of them, and no inversion involves their starts or ends.
 
 \begin{lemma}\label{firstdigit}
-No start label of $F$ is $11$, so $a\le5$. If $d=2$, then no end label of $F$ is $11$ either, and $b\le5$.
+No start label of $F$ is $11$, so $a\le5$. If $\delta=2$, then no end label of $F$ is $11$ either, and $b\le5$.
 \end{lemma}
 \begin{proof}
-Let $s$ be a start after $H$. As $H$ is an end, $D(H,s)\ge2$ and $h(s)\ge2$. The label $L(x)$ occurs at such an $s$ by Lemma~\ref{min}(v), so $h(x)\ge2$ as well. Reflect for $d=2$.
+Let $s$ be a start after $H$. As $H$ is an end, $D(H,s)\ge2$ and $h(s)\ge2$. The label $L(x)$ occurs at such an $s$ by Lemma~\ref{min}(v), so $h(x)\ge2$ as well. Reflect for $\delta=2$.
 \end{proof}
 
-When $d=2$ we may reflect again, and we assume $a\le b$.
+When $\delta=2$ we may reflect again, and we assume $a\le b$.
 
 \subsection*{Geometry next to an isolated cup}
-We collect facts that the formulas use when $d=1$ or $d=2$. Write $A_0,\dots,A_5$ for the points of $A$, so $A_0=x$ and $A_5=H$. Let $s,b,c,d,z,e$ denote a six-cup on live points strictly to the right of $H$. Put $V=p$ if $d=1$ and $V=Y$ if $d=2$. For $d=2$ assume that the cup lies strictly between $H$ and $Y$.
+We collect facts that the formulas use when $\delta=1$ or $\delta=2$. Write $A_0,\dots,A_5$ for the points of $A$, so $A_0=x$ and $A_5=H$. Let $s,b,c,d,z,e$ denote a six-cup on live points strictly to the right of $H$. Put $V=p$ if $\delta=1$ and $V=Y$ if $\delta=2$. For $\delta=2$ assume that the cup lies strictly between $H$ and $Y$. In this subsection $b$ is a point of the cup and not the number of end labels.
 
 \begin{lemma}\label{corner}
 \textup{(i)} $B(H)\ge2$, and $D(H,w)\ge2$ for every $w>H$ in $Q$.
 
-\noindent\textup{(ii)} $D(b,c)\ge3$. For $d=2$ also $W(d,z)\ge3$.
+\noindent\textup{(ii)} $D(b,c)\ge3$. For $\delta=2$ also $W(d,z)\ge3$.
 
 \noindent\textup{(iii)} If $h(s)=2$, then $[H,w,s]$ is positive for every $w$ in $Q$ with $H<w<s$. If $L(s)=21$, then no end $f$ of a six-cup satisfies $H<f<s$.
 
 \noindent\textup{(iv)} If $s<t$ are starts, $L(t)=21$ and $H<s$, then $D(s,t)=1$.
 \end{lemma}
 \begin{proof}
-(i) Nonextension at $H$ gives $D(H,w)\ge2$. The triple $[H,s,V]$ is positive, so $O(H,s)\ge2$, and $W(H,s)\ge2$ by nonextension at $s$. (ii) The five-cup $b,c,d,z,e$ starts strictly after the end $H$ of $A$, so Lemma~\ref{edge} applies. For $d=2$ use the five-cup $s,b,c,d,z$ and the start $Y$ of $A'$. (iii) If $[H,w,s]$ were negative, then $D(w,s)\ge D(H,w)+1\ge3$. For an end $f$ with $H<f<s$ we get $I(f,s)\ge2$ from the positive triple and $D(f,s)\ge2$ from nonextension, so $A(s)\ge2$. (iv) By (iii) $[H,s,t]$ is positive, so $I(s,t)\ge2$ and $D(s,t)\le A(t)=1$.
+(i) Nonextension at $H$ gives $D(H,w)\ge2$. The triple $[H,s,V]$ is positive, so $O(H,s)\ge2$, and $W(H,s)\ge2$ by nonextension at $s$. (ii) The five-cup $b,c,d,z,e$ starts strictly after the end $H$ of $A$, so Lemma~\ref{edge} applies. For $\delta=2$ use the five-cup $s,b,c,d,z$ and the start $Y$ of $A'$. (iii) If $[H,w,s]$ were negative, then $D(w,s)\ge D(H,w)+1\ge3$. For an end $f$ with $H<f<s$ we get $I(f,s)\ge2$ from the positive triple and $D(f,s)\ge2$ from nonextension, so $A(s)\ge2$. (iv) By (iii) $[H,s,t]$ is positive, so $I(s,t)\ge2$ and $D(s,t)\le A(t)=1$.
 \end{proof}
 
 \begin{lemma}\label{separation}
@@ -432,7 +432,7 @@ We collect facts that the formulas use when $d=1$ or $d=2$. Write $A_0,\dots,A_5
 
 \noindent\textup{(iii)} If $[A_4,c,d]$ is negative, then $D(c,d)\ge3$. If it is positive, then $[H,w,e]$ is positive for every $w$ in $Q$ with $H<w<e$.
 
-\noindent\textup{(iv)} For $d=2$ write $A'_1$ for the second point of $A'$. Then at least one of $[A_4,c,d]$ and $[c,d,A'_1]$ is positive.
+\noindent\textup{(iv)} For $\delta=2$ write $A'_1$ for the second point of $A'$. Then at least one of $[A_4,c,d]$ and $[c,d,A'_1]$ is positive.
 \end{lemma}
 \begin{proof}
 (i) Otherwise $A_0,\dots,A_4,v$ is a six-cup with the same endpoints as the cap $x,H,v$. (ii) Otherwise there is a six-cup with live endpoints on both sides of $H$, against the chord property. (iii) In the first case $A_3,A_4,c,d$ is a cap by (i). In the second case $A_4,c,d,z,e$ is a five-cup. If $[H,w,e]$ were negative, then $A_4,H,w,e$ would be a cap by nonextension at $H$, with the same endpoints. (iv) If both are negative, then $D(c,d)\ge3$ by (iii) and $W(c,d)\ge3$ by its reflection, which contradicts \eqref{sums}.
@@ -466,7 +466,7 @@ Divide $F$ into two classes according to the end label. By Proposition~\ref{two}
 
 Give $\mathcal A$ the quota $3$ and $\mathcal B$ the quota $2$, and subtract $1$ from the quota of the class of $E$. The quotas now add up to $4$. The members of $F_0$ in each class need at least as many points as the quota of the class, because one point meets $E$. Take the network of $F_0$ and lead the ends of each class through a node for the class, with an arc to the sink whose capacity is the quota. Consider a cut that contains no large arc. It pays the quotas of the classes whose nodes are on the side of the source, and its unit arcs meet all members of the other classes. If it pays both quotas, or none, it costs at least $4$, in the second case because $\tau(F_0)\ge4$. If it pays one of them, the unit arcs cost at least the other quota. So there is an integral flow of size $4$, which uses both quotas fully. It gives four paths. Together with $E$ we have three paths in class $\mathcal A$ and two in class $\mathcal B$, and properties (1) and (2) hold, since $E$ shares no point with the others.
 
-Order the paths in each class by their starts and call them $\mathcal A_0,\mathcal A_1,\mathcal A_2$ and $\mathcal B_0,\mathcal B_1$. By Lemma~\ref{overlap}, consecutive paths of a class are separated, except that the end of one may be the start of the next. The path $E$ is on one side of $H$ and all the others are on the other side. So $E$ is the first or the last path of its class. If $E$ ends at $H$, it is $\mathcal A_0$ or $\mathcal B_0$. If it starts at $H$, it is $\mathcal A_2$ or $\mathcal B_1$. These are four configurations, and each is excluded by one formula. The formulas use no sorting. For two paths of different classes that overlap, Lemma~\ref{overlap} bounds the rank on the edge between their ends by $2$, because the starts have the same label.
+Order the paths in each class by their starts and call them $\mathcal A_0,\mathcal A_1,\mathcal A_2$ and $\mathcal B_0,\mathcal B_1$. By Lemma~\ref{overlap}, consecutive paths of a class are separated, except that the end of one may be the start of the next. The path $E$ is on one side of $H$ and all the others are on the other side. So $E$ is the first or the last path of its class. If $E$ ends at $H$, it is $\mathcal A_0$ or $\mathcal B_0$. If it starts at $H$, it is $\mathcal A_2$ or $\mathcal B_1$. These are four configurations, and each is excluded by one formula. The formulas use no sorting. For two paths of different classes that overlap, Lemma~\ref{overlap} bounds the cup rank $O$ on the edge between their ends by $2$, because the starts have the same label.
 \end{proof}
 
 From now on $N\ge4$.
@@ -474,15 +474,15 @@ From now on $N\ge4$.
 \section{Two isolated cups, and four or five labels}\label{twoiso}
 
 \begin{definition}
-Let $d\in\{1,2\}$ and $a,b\ge1$. A \emph{$d$-selection of type $(a,b)$} is a selection with exactly $a$ start labels and exactly $b$ end labels and with $a+b+2$ paths such that $A$ is one of its paths, one path ends at $p$, $L(x)$ and $R(p)$ occur at least twice in their roles, and all paths other than $A$ lie strictly to the right of $H$. If $d=2$, then $A'$ is a path as well, and the other paths lie strictly between $H$ and $Y$.
+Let $\delta\in\{1,2\}$ and $a,b\ge1$. A \emph{$\delta$-selection of type $(a,b)$} is a selection with exactly $a$ start labels and exactly $b$ end labels and with $a+b+2$ paths such that $A$ is one of its paths, one path ends at $p$, $L(x)$ and $R(p)$ occur at least twice in their roles, and all paths other than $A$ lie strictly to the right of $H$. If $\delta=2$, then $A'$ is a path as well, and the other paths lie strictly between $H$ and $Y$.
 \end{definition}
 
-By Section~\ref{isolated} the selection of Proposition~\ref{quota} is a $d$-selection of type $(a,b)$, where now $a$ and $b$ are the numbers of labels of $F$. We show that for $d=2$ there is no such selection with $a+b\ge4$. For $d=1$ we show this here for $a+b\le5$. For $a+b\ge6$ we need more information, which is found in Section~\ref{second}. Every type has $a\le5$ and $b\le6$, and $b\le5$ if $d=2$.
+By Section~\ref{isolated} the selection of Proposition~\ref{quota} is a $\delta$-selection of type $(a,b)$, where now $a$ and $b$ are the numbers of labels of $F$. We show that for $\delta=2$ there is no such selection with $a+b\ge4$. For $\delta=1$ we show this here for $a+b\le5$. For $a+b\ge6$ we need more information, which is found in Section~\ref{second}. Every type has $a\le5$ and $b\le6$, and $b\le5$ if $\delta=2$.
 
 \begin{proposition}\label{base}
-There is no $d$-selection of type $(a,b)$ with $a+b\in\{4,5\}$.
+There is no $\delta$-selection of type $(a,b)$ with $a+b\in\{4,5\}$.
 \end{proposition}
-This is proved by $11$ formulas. For $d=1$ all types occur, namely $(1,3)$, $(2,2)$, $(3,1)$ and $(1,4)$, $(2,3)$, $(3,2)$, $(4,1)$. For $d=2$ we have $a\le b$, and the types are $(1,3)$, $(2,2)$, $(1,4)$ and $(2,3)$. The formulas for $a+b=5$ use one more fact. Drop a path other than $A$, and other than $A'$ if $d=2$, such that a path that ends at $p$ and two occurrences of $L(x)$ and of $R(p)$ remain. Then it is impossible that exactly one label is lost, since the remaining six paths would have four labels and form a $d$-selection with $a+b=4$. It is not excluded that two labels are lost. For $a+b=4$ nothing about dropped paths is used.
+This is proved by $11$ formulas. For $\delta=1$ all types occur, namely $(1,3)$, $(2,2)$, $(3,1)$ and $(1,4)$, $(2,3)$, $(3,2)$, $(4,1)$. For $\delta=2$ we may reflect and assume $a\le b$, and the types are $(1,3)$, $(2,2)$, $(1,4)$ and $(2,3)$. The formulas for $a+b=5$ use one more fact. Drop a path other than $A$, and other than $A'$ if $\delta=2$, such that a path that ends at $p$ and two occurrences of $L(x)$ and of $R(p)$ remain. Then it is impossible that exactly one label is lost, since the remaining six paths would have four labels and form a $\delta$-selection with $a+b=4$. It is not excluded that two labels are lost. For $a+b=4$ nothing about dropped paths is used.
 
 \begin{proposition}\label{dtwo}
 There is no $2$-selection of type $(a,b)$ with $a+b\ge6$.
@@ -496,7 +496,7 @@ We use induction on $n=a+b$, starting from Proposition~\ref{base}. If $a=b$ we m
 The formulas also contain Lemmas~\ref{overlap}, \ref{corner} and~\ref{separation} and their reflections, and the first claim of Lemma~\ref{equal}.
 
 \smallskip
-So $d=2$ is impossible, and $N\ge6$ if $d=1$. We assume $d=1$ and $N\ge6$ from now on.
+So $\delta=2$ is impossible, and $N\ge6$ if $\delta=1$. We assume $\delta=1$ and $N\ge6$ from now on.
 
 \section{A second look at the corners}\label{second}
 
@@ -638,7 +638,7 @@ $(3,4)$ & $+$ & $+$ & $+$ & $+$ & 4 & & & & & &\\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{One isolated cup and at least six labels. A plus is a formula, ``hand'' refers to Proposition~\ref{byhand}. The five types with $a>b$ use $11$ formulas and the twelve types with $a\le b$ use $36$.}\label{single}
+\caption{One isolated cup and at least six labels. A plus is a formula, ``hand'' refers to Proposition~\ref{byhand}. The types with $a=1$ or $b=1$ are missing because of Lemma~\ref{notone}. The five types with $a>b$ use $11$ formulas and the twelve types with $a\le b$ use $36$.}\label{single}
 \end{table}
 
 The formulas contain the properties of selections, the exact numbers of labels, the repetition of $L(x)$ and $R(p)$, Lemma~\ref{drop}, Lemmas~\ref{equal} to~\ref{overlap}, Lemma~\ref{mixed} for $H,p$, and for $y,p$ in cases C and E, and Lemmas~\ref{terminal}, \ref{corner}, \ref{separation} and~\ref{lowend}. In the cases C and E they use Lemma~\ref{norepeat}. We add the most important facts that are special to the four cases.
@@ -663,7 +663,7 @@ The formulas contain the properties of selections, the exact numbers of labels, 
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-Suppose that the theorem is false and take $F$ as in Section~\ref{minimal}. By Corollary~\ref{hascorner} and Proposition~\ref{outer} one or two cups are isolated, and by Propositions~\ref{two} and~\ref{three} we have $N\ge4$. Proposition~\ref{quota} gives a $d$-selection with $N$ labels. By Propositions~\ref{base} and~\ref{dtwo} we have $d=1$ and $N\ge6$. By Section~\ref{second} there is a $1$-selection with $N$ labels that belongs to one of the cases L, R, C, E. This contradicts Proposition~\ref{last}. So $\tau(F)\le N(F)+1$ for every nonempty family $F$. As $N(F)\le10+10$, at most $21$ points are needed.
+Suppose that the theorem is false and take $F$ as in Section~\ref{minimal}. By Corollary~\ref{hascorner} and Proposition~\ref{outer} one or two cups are isolated, and by Propositions~\ref{two} and~\ref{three} we have $N\ge4$. Proposition~\ref{quota} gives a $\delta$-selection with $N$ labels. By Propositions~\ref{base} and~\ref{dtwo} we have $\delta=1$ and $N\ge6$. By Section~\ref{second} there is a $1$-selection with $N$ labels that belongs to one of the cases L, R, C, E. This contradicts Proposition~\ref{last}. So $\tau(F)\le N(F)+1$ for every nonempty family $F$. As $N(F)\le10+10$, at most $21$ points are needed.
 \end{proof}
 
 \section{The formulas}\label{formulas}
@@ -683,8 +683,8 @@ extreme chord & Proposition~\ref{chordprop} & 10\\
 chord after an isolated cup & Proposition~\ref{stage} & 13\\
 two labels & Proposition~\ref{two} & 1\\
 three labels & Proposition~\ref{three} & 4\\
-isolated cups, $N\in\{4,5\}$: $d=1$ & Proposition~\ref{base} & 7\\
-isolated cups, $N\in\{4,5\}$: $d=2$ & Proposition~\ref{base} & 4\\
+isolated cups, $N\in\{4,5\}$: $\delta=1$ & Proposition~\ref{base} & 7\\
+isolated cups, $N\in\{4,5\}$: $\delta=2$ & Proposition~\ref{base} & 4\\
 two isolated cups, $N\ge6$ & Proposition~\ref{dtwo} & 9\\
 one isolated cup, $N\ge6$, $a>b$ & Proposition~\ref{last} & 11\\
 one isolated cup, $N\ge6$, $a\le b$ & Proposition~\ref{last} & 36\\
@@ -696,7 +696,7 @@ total & & 168\\
 \caption{The formulas and the cases they cover.}\label{rows}
 \end{table}
 
-The formulas are written by ten programs in the folder \texttt{check}, which are listed in Table~\ref{programs}. The clauses express the facts of the preceding sections. The file \texttt{assignment.md} and the notes in the folder \texttt{details} go through them and give the reason for each kind of clause. Some of these reasons go beyond this paper. This concerns mainly the last two lines of Table~\ref{rows}. There the formulas contain further consequences of Lemmas~\ref{mixed}, \ref{terminal}, \ref{separation} and~\ref{lowend} for the exact labels in the cases L, R, C and E. In case C some of them also contain one more cup of $G$, or $A$, whose start has the same label as the start of the path that ends at $p$. Such a cup exists by Lemma~\ref{min}(v). Nothing is assumed about the points it shares with the selected paths.
+The formulas are written by ten programs in the folder \texttt{check}, which are listed in Table~\ref{programs}. Two more programs there, \texttt{two.cpp} and \texttt{weak.cpp}, write the three formulas of \cite{H}. The clauses express the facts of the preceding sections. The file \texttt{assignment.md} and the notes in the folder \texttt{details} go through them and give the reason for each kind of clause. Some of these reasons go beyond this paper. This concerns mainly the last two lines of Table~\ref{rows}. There the formulas contain further consequences of Lemmas~\ref{mixed}, \ref{terminal}, \ref{separation} and~\ref{lowend} for the exact labels in the cases L, R, C and E. The formula for the type $(3,3)$ in case C also contains one more cup of $G$. Let $s$ be the start of the path that ends at $p$. If $L(s)\ne L(x)$, the additional cup starts at another point with the label $L(s)$. It exists by Lemma~\ref{min}(v), because $x$ is the only start of $F$ outside $G$. If $L(s)=L(x)$, a member of $G$ with this label is used, and it may start at $s$. Nothing is assumed about the points it shares with the selected paths.
 
 \begin{table}[ht]
 \centering
@@ -758,7 +758,7 @@ It remains to see that the reasons for the clauses do not use the plane either. 
 \item \emph{Splits, $26+47$ formulas.} The $26$ formulas of \cite{G} are treated in \cite[Section~8]{H}. The other $47$ use the same facts, and facts (e) and (f) in Section~\ref{splits}. The notes compare slopes in the network and in the sorting of the last two points. In both places $\mu$ takes their role, as above.
 \item \emph{Extreme chords, $10+13$ formulas.} That a point lies below a chord means only that one triple is positive. The reasons are Lemmas~\ref{mixed}, \ref{overlap}, \ref{chordlabels} and~\ref{terminal} and the rule for dropped paths. For the $13$ formulas there are also the negative triples at $H$.
 \item \emph{Two and three labels, $1+4$ formulas.} They use the common clauses, Lemma~\ref{overlap}, two points that realize second digits, the property (2) and the negative triples at $H$.
-\item \emph{Isolated cups, $11+9+11+36$ formulas.} The corners enter through the negative triples at them and the positive triples between them, which are given by Proposition~\ref{outer}, Lemma~\ref{branches} and Lemma~\ref{special}(i). The other reasons are Lemmas~\ref{mixed}, \ref{overlap}, \ref{terminal}, \ref{corner}, \ref{separation}, \ref{lowend} and~\ref{special}, the sorting of eligible starts and ends, the rules for dropped paths, and further consequences of these. In the notes the consequences are deduced from signs, ranks and labels. The additional cups in case C and the additional starts in case E exist by Lemma~\ref{min}(v).
+\item \emph{Isolated cups, $11+9+11+36$ formulas.} The corners enter through the negative triples at them and the positive triples between them, which are given by Proposition~\ref{outer}, Lemma~\ref{branches} and Lemma~\ref{special}(i). The other reasons are Lemmas~\ref{mixed}, \ref{overlap}, \ref{terminal}, \ref{corner}, \ref{separation}, \ref{lowend} and~\ref{special}, the sorting of eligible starts and ends, the rules for dropped paths, and further consequences of these. In the notes the consequences are deduced from signs, ranks and labels. The additional cup in the formula for $(3,3)$ in case C and the additional starts in case E exist by Lemma~\ref{min}(v).
 \end{itemize}
 Points that are not named in a formula, such as the inner points of a chain or a point that realizes a digit of a label, are points of $Q$. No new points are constructed anywhere. We derived the main facts again from signs alone. For some of the further consequences in the last two lines of Table~\ref{rows} we only read the reasons in the notes and checked that they do not use the plane. So every clause is true for the configurations of a signed order that it describes, and the same $168$ formulas exclude them.
 
@@ -770,7 +770,7 @@ In this section we prove Theorem~\ref{twenty}. Let $P$ be a finite set of at lea
 
 Write $\tau(Q_\alpha)$ for the smallest number of points that meet all six-cups of $Q_\alpha$. In \cite{H} we proved that $\tau(Q_\alpha)\le21$ for some $\alpha$, by the following argument. Suppose that $\tau(Q_\alpha)=22$ for every $\alpha$. Then all inequalities in the bound $20+2$ are equalities. It follows that the hull of $P$ is a triangle, and that two projections from different corners begin with the same points, with opposite signs. The proof compares the two projections at the first point where they differ and moves one point in the order. The result is a signed order whose six-cups are met by $21$ points, and it leads to $21$ points that meet all six-cups of $Q_\alpha$.
 
-Here the bound in Theorem~\ref{main} is $N(F)+1$ in place of $N(F)+2$. We suppose that Theorem~\ref{twenty} is false for $P$. Then $\tau(Q_\alpha)=21$ for every hull vertex $\alpha$, and we repeat the argument with $21$ in place of $22$. We have to check each statement of \cite{H} that contains a number. Table~\ref{numbers} lists the changes. \emph{In the table and in the rest of this section the numbers of sections, lemmas and propositions are those of \cite{H}}, except where we refer to a theorem of this paper, and the notation is that of \cite{H}.
+Here the bound in Theorem~\ref{main} is $N(F)+1$ in place of $N(F)+2$. We suppose that Theorem~\ref{twenty} is false for $P$. Then $\tau(Q_\alpha)=21$ for every hull vertex $\alpha$, and we repeat the argument with $21$ in place of $22$. We have to check each statement of \cite{H} that contains a number. Table~\ref{numbers} lists the changes. \emph{In the table and in the rest of this section the numbers of sections, lemmas and propositions are those of \cite{H}}, except where we refer to a theorem of this paper, and the notation is that of \cite{H}. In \cite{H} a point $y$ is called low if $[i,j,y]$ is negative for all $i<j<y$. This is not related to the low ends of Section~\ref{low}.
 
 \begin{table}[ht]
 \centering
@@ -779,7 +779,7 @@ Here the bound in Theorem~\ref{main} is $N(F)+1$ in place of $N(F)+2$. We suppos
 statement in \cite{H} & there & here\\
 \midrule
 value of $\tau(Q_\alpha)$ for all $\alpha$ & $22$ & $21$\\
-Lemma 4, bound for the remaining family & $N(F)\ge20-t$ & the same\\
+Lemma 4, bound for the remaining family & $N(F)\ge20-t$ & the same, for $t<21$\\
 Section 3, points for the other $12$ labels & $14$ & $13$\\
 Section 3, size of a standard transversal & $8+14=22$ & $8+13=21$\\
 Exchange, size of the transversal & at most $22$ & at most $21$\\
@@ -807,7 +807,7 @@ The general facts in Section~2, the relation (2) between the signs of two projec
 \begin{itemize}
 \item \emph{Lemma 4.} If we delete $t<21$ points of $Q$, the family $F$ of the remaining six-cups is not empty, and $21\le t+\tau(F)\le t+N(F)+1$ by Theorem~\ref{main}. So $N(F)\ge20-t$, and at most $t$ labels are lost. With $t=0$ we see that all twenty labels occur.
 \item \emph{Section 3, standard transversals.} The set $Z$ of the eight zero starts and zero ends carries eight labels. After deleting $Z$, exactly twelve labels remain, and by Theorem~\ref{main} the remaining six-cups are met by $12+1=13$ points. Together with $Z$ these are $21$ points. So there are minimum transversals that contain $Z$, and we call these standard. The exchange statement after Lemma~6 now reads: if a transversal of $Q$ with at most $21$ points contains $Z$, then it contains all points before $k$ and all points after $\ell$.
-\item \emph{Lemma 9.} If there are six-cups strictly on both sides of an inner upper point of $Q$, then $\tau(Q)\le8+1+8=17<21$. If there are none on either side, then $\tau(Q)\le1$. In the last case one point is deleted and three labels are lost, against Lemma~4 with $t=1$. So the hull of $P$ is a triangle.
+\item \emph{Lemma 9.} If there are six-cups strictly on both sides of an inner upper point of $Q$, then $\tau(Q)\le8+1+8=17<21$. If there are none on either side, then $\tau(Q)\le1$. If there are six-cups strictly on one side only, one point is deleted and three labels are lost, against Lemma~4 with $t=1$. So the hull of $P$ is a triangle.
 \item \emph{Inequality (3).} Each projection has at least $m$ hits before its first keeper and at least $m$ hits after its last keeper. So $2m\le21$ and $m\le10$.
 \item \emph{Lemma 12.} Let $r$ be the number of hits after $\ell$. Then $r\ge m$ and $r\ge4$. Replacing these hits by $V$ and $b$ points gives $21\le21-r+1+b$, so $b\ge r-1\ge3$ as before. Suppose $a>0$. By Lemma~7, $a,b\le8$. The set $J$, the point $V$ and two transversals for the strict sides meet all six-cups, so $a+b\ge21-m-1=20-m$. As $m\le r\le b+1\le9$, this is at least $11$, and both $a$ and $b$ are at least $3$. By the second part of Lemma~7 neither is $7$ or more, so $a,b\le6$. Now $m\le r\le b+1\le7$ and $a+b\ge13$, a contradiction.
 \item \emph{Lemma 13.} If $U$ is a hit, we replace it by $V$ and get a transversal with $21$ points. The exchange statement applies to it.
@@ -820,7 +820,7 @@ The general facts in Section~2, the relation (2) between the signs of two projec
 \subsection*{The end of the proof}
 Let $Q^*$ be the signed order of Section~7 and Lemma~18. It has the points of $Q_\alpha$, and $V$ is moved to the place immediately before $U$. As in Section~7, the label $30$ is not a start label in $Q^*$. So at most $19$ labels occur, and $\tau(Q^*)\le20$ by Theorem~\ref{main}. A transversal for $Q^*$ together with $V$ meets all six-cups of $Q_\alpha$, so $\tau(Q^*)\ge21-1=20$.
 
-Now delete the three points $s_0,s_1,s_2$ of $J$. They are the only possible starts of $Q^*$ with the labels $00$, $10$ and $20$. The remaining six-cups have at most six start labels and at most ten end labels. By Theorem~\ref{main}, applied to this subfamily with the labels of $Q^*$, at most $16+1=17$ points meet them. Together with $s_0,s_1,s_2$ we get a transversal $M^*$ of $Q^*$ with at most $20$ points, and it is a minimum transversal. The proof in Section~7 that the first keeper of $M^*$ comes after $V$ uses only that $M^*$ is minimal and contains $s_0,s_1,s_2$, that $J$ has no four-cap, that $m\ge3$, and Lemma~16. So $V$ is a hit of $M^*$, and $M^*$ meets all six-cups of $Q_\alpha$. This contradicts $\tau(Q_\alpha)=21$ and proves Theorem~\ref{twenty}.\qed
+Now delete the three points $s_0,s_1,s_2$ of $J$. They are the only possible starts of $Q^*$ with the labels $00$, $10$ and $20$. Some six-cups remain, because $\tau(Q^*)\ge20>3$. They have at most six start labels and at most ten end labels. By Theorem~\ref{main}, applied to this subfamily with the labels of $Q^*$, at most $16+1=17$ points meet them. Together with $s_0,s_1,s_2$ we get a transversal $M^*$ of $Q^*$ with at most $20$ points, and it is a minimum transversal. The proof in Section~7 that the first keeper of $M^*$ comes after $V$ uses only that $M^*$ is minimal and contains $s_0,s_1,s_2$, that $J$ has no four-cap, that $m\ge3$, and Lemma~16. So $V$ is a hit of $M^*$, and $M^*$ meets all six-cups of $Q_\alpha$. This contradicts $\tau(Q_\alpha)=21$ and proves Theorem~\ref{twenty}.\qed
 
 \smallskip
 There is no room left in Lemmas~14 and~16. With $20$ in place of $21$ their proofs would compare $8$ with $8$ and $13$ with $13$. So a better family theorem alone would not lower the bound again by this argument.
