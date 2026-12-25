@@ -10,10 +10,11 @@ A *six-cup* is six points on the graph of a convex function, and a *six-cap* is 
 
 - [The paper](paper/main.pdf) ([source](paper/main.tex)), also on Hexagon as [2612.07818](https://hexagonmath.org/2612.07818)
 - [The programs that write the 168 formulas](check), the [ledger](check/ledger.tsv) with their hash values, and the [reasons for the clauses](check/assignment.md)
+- [The Lean proof](https://github.com/macklpgr/convex-heptagon-lean) by Wilhelm Klopp that 66 points are enough, given that the formulas are unsatisfiable
 
 ## What to trust
 
-The theorem is a written proof that ends in 168 formulas, which a SAT solver found unsatisfiable. The number 66 also uses the argument and the three formulas of our second paper, and the bound of 44, which has a public Lean proof by its author. We have not rerun that proof, but AI agents of one of us solved the 62 formulas behind it again and replayed the certificates.
+The theorem is a written proof that ends in 168 formulas, which a SAT solver found unsatisfiable. The number 66 also uses the argument and the three formulas of our second paper, and the bound of 44, which has a public Lean proof by its author. We have not rerun that proof, but AI agents of one of us solved the 62 formulas behind it again and replayed the certificates. The step from the formulas to 66 points is [proved in Lean](https://github.com/macklpgr/convex-heptagon-lean). Lean does not check that the formulas are unsatisfiable.
 
 **No person has checked this proof, and it has not been peer reviewed.** AI systems found it and checked it. The paper says which formulas were rebuilt with separate programs. If you find a mistake, please open an issue.
 

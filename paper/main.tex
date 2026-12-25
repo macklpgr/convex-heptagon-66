@@ -81,7 +81,7 @@ Let $P$ be a set of at least three points, no three on a line, without a convex 
 \end{proof}
 
 \subsection*{What the results rest on}
-Theorem~\ref{main} rests on the arguments in this paper, on facts proved in \cite{G} and in \cite[Section~8]{H}, and on the unsatisfiability of $168$ formulas (Section~\ref{formulas}). Of these, $26$ are already in \cite{G}. Theorem~\ref{twenty} rests on Theorem~\ref{main}, on the argument in \cite[Sections~2--9]{H}, and on the three formulas there. Corollary~\ref{sixtysix} also needs Theorem~\ref{fortyfour}. It is taken from a preprint dated 24 December 2026, one day before this paper. We cite it. The $62$ formulas behind it have been solved and replayed again, independently of their author, by AI agents of one of the authors. We have not verified the rest of its proof.
+Theorem~\ref{main} rests on the arguments in this paper, on facts proved in \cite{G} and in \cite[Section~8]{H}, and on the unsatisfiability of $168$ formulas (Section~\ref{formulas}). Of these, $26$ are already in \cite{G}. Theorem~\ref{twenty} rests on Theorem~\ref{main}, on the argument in \cite[Sections~2--9]{H}, and on the three formulas there. Corollary~\ref{sixtysix} also needs Theorem~\ref{fortyfour}. It is taken from a preprint dated 24 December 2026, one day before this paper. We cite it. The $62$ formulas behind it have been solved and replayed again, independently of their author, by AI agents of one of the authors. The deduction of Theorem~\ref{fortyfour} from these formulas is part of the Lean text \cite{L}.
 
 The proofs of Theorems~\ref{main} and~\ref{twenty} were found and checked by AI systems. No person has checked them, and they have not been peer reviewed. The same holds for \cite{G} and \cite{H}.
 
@@ -728,7 +728,10 @@ The weak point of such a proof is the claim that every clause is true. This was 
 \item \emph{Independent encodings.} AI systems run by four of the authors wrote further programs. They worked from the description of the argument, not from the ten programs above. These programs describe the same configurations with other choices of names and clauses. Together they cover all $168$ cases, and every case is impossible in at least one of them, with a replayed certificate. These programs are not in the repository.
 \item \emph{Reading.} AI systems run by several of the authors read the hand proof, the reasons for the clauses, and the use of signed orders. They found no error. Their requests for missing reasons have been worked into this text.
 \end{enumerate}
-These checks were made by AI systems, and all of them share the solver and the replay program. The repository contains no formal proof. The bound for signed orders in Section~\ref{transfer} is used in Theorem~\ref{twenty}. It rests on readings, and on tests of the sign rules and of the network in all or many small signed orders. The programs, the ledger and a script that repeats the check are at \url{https://github.com/macklpgr/convex-heptagon-66}.
+These checks were made by AI systems, and all of them share the solver and the replay program. The bound for signed orders in Section~\ref{transfer} is used in Theorem~\ref{twenty}. It has been read, the sign rules and the network were tested in all or many small signed orders, and it is part of the Lean proof below. The programs, the ledger and a script that repeats the check are at \url{https://github.com/macklpgr/convex-heptagon-66}.
+
+\subsection*{Lean}
+The Lean text \cite{L} proves Theorem~\ref{main}, for signed orders, under the assumption that the $168$ formulas are unsatisfiable. It proves Corollary~\ref{sixtysix} under the assumption that these, the three formulas of \cite{H} and the $62$ behind Theorem~\ref{fortyfour} are. The Lean text contains the formulas but does not check that they are unsatisfiable. For that we rely on the solver and the replayed certificates, and on a separate program that compared the solver's files with the formulas in Lean. The bound~$44$ is deduced from its $62$ formulas with the public Lean code of Uyar and Rey Gonz\'alez, moved to a newer version of Lean. Only the three standard axioms of Lean are used. Some steps differ from the text of this paper. AI systems directed by Wilhelm Klopp wrote the Lean text, and no person has checked it in detail.
 
 \section{Why every step holds in a signed order}\label{transfer}
 
@@ -831,7 +834,7 @@ The mathematics and the text were produced by AI systems run by the authors. AI 
 
 \begin{itemize}
 \item \emph{Mack Grenfell} (GPT-6 Codex): the proof of both theorems and the programs. Claude Opus~5.6 wrote this paper, repeated all $168$ checks and wrote separate programs for most of the cases in Sections~\ref{extreme} to~\ref{remaining}.
-\item \emph{Wilhelm Klopp} (Claude Opus~5.6): a complete second run of the $168$ formulas, an audit of both proofs, and a new run of the $62$ formulas behind Theorem~\ref{fortyfour}.
+\item \emph{Wilhelm Klopp} (Claude Opus~5.6): a complete second run of the $168$ formulas, an audit of both proofs, a new run of the $62$ formulas behind Theorem~\ref{fortyfour}, and the Lean proof \cite{L}.
 \item \emph{Dave Askey} (GPT-6 Codex and Claude Fable): independent encodings of the $73$ formulas on splits and of further cases, and readings of the change of order and of the proof of Theorem~\ref{twenty}.
 \item \emph{Josh McStay} (Claude Opus~5 and~5.6): an independent encoding of more than $44$ further cases, a count by hand that the list of $168$ cases is complete, and readings of the programs, the hand proof and the change of order.
 \item \emph{Johann Klopp} (Claude Opus~5.6): a reading of the whole proof of Theorem~\ref{main} with the question where it uses the plane.
@@ -847,6 +850,7 @@ The authors are grateful to Carlos Rey Gonz\'alez, whose public work Corollary~\
 \bibitem{ES60} P. Erd\H{o}s and G. Szekeres, \emph{On some extremum problems in elementary geometry}, Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math. \textbf{3--4} (1961), 53--62.
 \bibitem[G+]{G} M. Grenfell, W. Klopp, D. Askey, J. McStay, J. Klopp, J. R. Brisbourne, L. K\"obis and L. Koebis, \emph{Twenty-two points meet every six-cup, and an upper bound for the convex heptagon problem}, preprint, 25 December 2026, \href{https://hexagonmath.org/2612.07752}{hexagon:2612.07752}.
 \bibitem[H+]{H} M. Grenfell, W. Klopp, D. Askey, J. McStay, J. Klopp, J. R. Brisbourne, L. K\"obis and L. Koebis, \emph{Three projections of a set without convex heptagons, and $\ES(7)$ at most $67$}, preprint, 25 December 2026, \href{https://hexagonmath.org/2612.07769}{hexagon:2612.07769}.
+\bibitem{L} W. Klopp, \emph{Lean proofs for 68, 67 and 66 points}, Lean~4 source code, 25 December 2026, \url{https://github.com/macklpgr/convex-heptagon-lean}.
 \bibitem{RG} C. Rey Gonz\'alez, \emph{Sixty-Nine Points Force a Convex Heptagon}, preprint, 24 December 2026, \href{https://doi.org/10.5281/zenodo.25603488}{doi:10.5281/zenodo.25603488}.
 \end{thebibliography}
 \end{document}
