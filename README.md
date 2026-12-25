@@ -8,7 +8,7 @@ A *six-cup* is six points on the graph of a convex function, and a *six-cap* is 
 
 [Our first paper](https://hexagonmath.org/2612.07752) has 22 in place of 21. [The second one](https://hexagonmath.org/2612.07769) looks at a set without a convex heptagon from the vertices of its hull and saves one more point for one of these views. With the new theorem the same argument leaves 20 points. Rey González proved that a set without six-cups, six-caps and convex heptagons has at most 44 points. So a set without a convex heptagon has at most 1 + 20 + 44 = 65 points.
 
-- [The paper](paper/main.pdf) ([source](paper/main.tex))
+- [The paper](paper/main.pdf) ([source](paper/main.tex)), also on Hexagon as [2612.07818](https://hexagonmath.org/2612.07818)
 - [The programs that write the 168 formulas](check), the [ledger](check/ledger.tsv) with their hash values, and the [reasons for the clauses](check/assignment.md)
 
 ## What to trust
