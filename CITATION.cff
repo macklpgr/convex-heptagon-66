@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it.
+title: Twenty-one points meet every six-cup, and ES(7) at most 66
+type: software
+authors:
+  - family-names: Grenfell
+    given-names: Mack
+    orcid: https://orcid.org/0009-0009-6690-5121
+  - family-names: Klopp
+    given-names: Wilhelm
+    orcid: https://orcid.org/0009-0009-8679-0253
+  - family-names: Askey
+    given-names: Dave
+    orcid: https://orcid.org/0009-0003-5071-786X
+  - family-names: McStay
+    given-names: Josh
+  - family-names: Klopp
+    given-names: Johann
+    orcid: https://orcid.org/0009-0003-5868-0600
+  - family-names: Brisbourne
+    given-names: James Robert
+    orcid: https://orcid.org/0009-0002-7816-3865
+  - family-names: Köbis
+    given-names: Lorenz
+  - family-names: Koebis
+    given-names: Lukas
+    orcid: https://orcid.org/0009-0000-9621-2769
+version: 1.0.0
+date-released: 2026-12-25
+license: MIT
+repository-code: https://github.com/macklpgr/convex-heptagon-66

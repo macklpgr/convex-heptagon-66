@@ -1,0 +1,482 @@
+// Two isolated outer cups. See proof.md.
+// Usage: generate family key output.cnf [input-ids]
+#include <array>
+#include <vector>
+#include <algorithm>
+#include <initializer_list>
+#include <cstdio>
+#include <cstdlib>
+#include <cassert>
+using namespace std;
+constexpr int N=110,T=1,F=-1;
+int mode,n=0,nc=0,nv=1;
+int own[N],st[N],en[N],before[N],after[N];
+FILE *out;
+vector<int> wanted;
+size_t kept=0;
+void select_inputs(char *name){
+ FILE *in=fopen(name,"r");assert(in);
+ int i;
+ while(fscanf(in,"%d",&i)==1){
+    assert(i>0 && (wanted.empty() || wanted.back()<i));
+    wanted.push_back(i);
+ }
+ fclose(in);
+ assert(!wanted.empty()&&wanted[0]==1);
+}
+bool emit(){
+ ++nc;
+ if(!wanted.empty() && (kept==wanted.size()||wanted[kept]!=nc))return false;
+ ++kept;
+ return true;
+}
+
+int fresh(){return ++nv;}
+int lit(int x,bool b){return b?x:-x;}
+void add(initializer_list<int> c){
+ for(int x:c) {assert(x);if(x==T)return;}
+ if(!emit())return;
+ for(int x:c)if(x!=F)fprintf(out,"%d ",x);
+ fputs("0\n",out);
+}
+int L[N][N],eq[N][N],s[N][N][N],I0[N][N][2][8],O0[N][N][2][8];
+int cap[2]={6,5};
+int I(int i,int j,int c,int r){return r==1?L[i][j]:I0[i][j][c][r];}
+int O(int i,int j,int c,int r){return r==1?L[i][j]:O0[i][j][c][r];}
+int A[N][N][N][2],W[N][N][2],U[N][N][N],V[N][N],live[N][N];
+int high[N][2];
+void force(int i,int j){assert(i!=j&&L[j][i]!=T);L[i][j]=T;L[j][i]=F;}
+bool ok(int i,int j){return L[i][j]!=F;}
+bool ok(int i,int j,int k){return ok(i,j)&&ok(i,k)&&ok(j,k);}
+int newpt(int h,bool start=false,bool end=false){
+ int id=n++; assert(n<=N);own[id]=h;st[id]=start;en[id]=end;return id;
+}
+
+#include <string>
+using Row=array<int,6>;
+Row path0[12];
+int countL,countR,K,x,p,q0,r0;
+constexpr int width=6;
+constexpr bool two=true;
+int block[N];
+void setup(char *key){
+ assert(key[0]=='D' && key[3]=='6');
+ countL=key[1]-'0';countR=key[2]-'0';mode=atoi(key+4);
+ K=countL+countR+2;
+ assert(countL>=1&&countL<=countR&&countR<=5&&K>=8);
+ for(int i=0;i<K;i++)for(int j=0;j<6;j++){
+    int t=path0[i][j]=newpt(i,j==0,j==5);
+    block[t]=1<<i;
+ }
+ x=0;block[x]=0;p=newpt(-1,false,true);
+}
+void initial(){
+ q0=path0[0][5];r0=path0[K-1][0];
+ for(int a=1;a<K;a++)force(q0,path0[a][0]);
+ for(int a=1;a<K-1;a++)force(path0[a][5],r0);
+ for(int i=0;i<K;i++){
+    Row &r=path0[i];
+    if(i)force(path0[i-1][0],r[0]);
+    for(int j=1;j<6;j++)force(r[j-1],r[j]);
+    force(r[4],p);
+ }
+}
+bool local4(int i,int j,int k,int l,int a){
+ return !(mode&1)||__builtin_popcount(block[i]|block[j]|block[k]|block[l])<=a;
+}
+void row(vector<int> a){
+ for(int i:a){assert(i);if(i==T)return;}
+ if(!emit())return;
+ for(int i:a)if(i!=F)fprintf(out,"%d ",i);
+ fprintf(out,"0\n");
+}
+int both(int a,int b){
+ if(a==F||b==F)return F;
+ if(a==T)return b;
+ if(b==T)return a;
+ int q=fresh();add({-q,a});add({-q,b});add({q,-a,-b});return q;
+}
+int any(vector<int> a){
+ if(find(a.begin(),a.end(),T)!=a.end())return T;
+ int q=fresh();
+ for(int i:a)add({-i,q});
+ a.push_back(-q);row(a);return q;
+}
+
+void order(){
+ for(int i=0;i<n;i++)L[i][i]=F,eq[i][i]=T;
+ initial();
+for(int k=0;k<n;k++)for(int i=0;i<n;i++)if(L[i][k]==T)
+  for(int j=0;j<n;j++)if(L[k][j]==T)force(i,j);
+ for(int i=0;i<n;i++)for(int j=i+1;j<n;j++){
+    if(!L[i][j]){
+      L[i][j]=fresh();L[j][i]=fresh();eq[i][j]=eq[j][i]=fresh();
+      add({L[i][j],L[j][i],eq[i][j]});
+      add({-L[i][j],-L[j][i]});add({-L[i][j],-eq[i][j]});add({-L[j][i],-eq[i][j]});
+    }else eq[i][j]=eq[j][i]=F;
+    for(int k=j+1;k<n;k++){
+      int a=fresh();
+      s[i][j][k]=s[i][k][j]=s[j][i][k]=s[j][k][i]=s[k][i][j]=s[k][j][i]=a;
+    }
+ }
+ for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(i!=j){
+  for(int k=0;k<n;k++)if(i!=k&&j!=k){
+    add({-L[i][j],-L[j][k],L[i][k]});
+    add({-eq[i][j],-L[j][k],L[i][k]});
+    add({-eq[i][j],-L[k][j],L[k][i]});
+    if(eq[i][j]!=F)for(int l=k+1;l<n;l++)if(l!=i&&l!=j&&local4(i,j,k,l,3))add({-eq[i][j],-s[i][k][l],s[j][k][l]});
+  }
+ }
+}
+void ranks(){
+ for(int i=0;i<n;i++){
+  high[i][0]=fresh();high[i][1]=fresh();
+  for(int j=0;j<n;j++)if(ok(i,j)){
+    live[i][j]=fresh();
+    for(int c=0;c<2;c++)for(int r=2;r<=6;r++){
+       I0[i][j][c][r]=r<cap[c]?fresh():F;
+       O0[i][j][c][r]=r<cap[c]?fresh():F;
+       add({-I(i,j,c,r),I(i,j,c,r-1)});add({-O(i,j,c,r),O(i,j,c,r-1)});
+    }
+    for(int c=0;c<2;c++)for(int r=2;r<cap[c];r++)add({-I(i,j,c,r),-O(i,j,c,cap[c]+1-r)});
+    W[i][j][0]=fresh();W[i][j][1]=fresh();V[i][j]=fresh();
+    // Equal role names denote identical ranks on any ordered incident edge.
+  }
+ }
+ for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(ok(i,j)){
+   int e=L[i][j];
+   if(st[j]){add({-I(i,j,1,4)});add({-e,O(i,j,1,2)});}
+   if(en[i]){add({-O(i,j,1,4)});add({-e,I(i,j,1,2)});}
+   for(int k=0;k<n;k++)if(ok(i,j,k)){
+     int t=s[i][j][k];
+     add({-e,-L[j][k],-t,live[j][k]});
+     add({-V[i][k],-e,-L[j][k],t});
+     for(int c=0;c<2;c++){
+       int p=c?-t:t;
+       for(int r=1;r<cap[c];r++){
+           add({-p,-I(i,j,c,r),-L[j][k],I(j,k,c,r+1)});
+           add({-p,-O(j,k,c,r),-e,O(i,j,c,r+1)});
+           add({-p,-I(i,j,c,r),-L[j][k],I(i,k,c,r)});
+           add({p,-e,-L[j][k],-I(i,k,c,r),I(i,j,c,r)});
+           add({-p,-O(j,k,c,r),-e,O(i,k,c,r)});
+           add({p,-e,-L[j][k],-O(i,k,c,r),O(j,k,c,r)});
+       }
+       int a=A[i][j][k][c]=fresh();
+       add({-a,e});add({-a,I(j,k,c,3)});add({-a,p});add({-a,W[i][k][c]});
+     }
+     int a=U[i][j][k]=fresh();
+     add({-a,e});add({-a,I(j,k,0,4)});add({-a,t});add({-a,-W[i][k][1]});
+   }
+   for(int k=0;k<n;k++)if(k!=i&&eq[i][k]!=F&&ok(k,j))for(int c=0;c<2;c++)for(int r=2;r<cap[c];r++){
+       add({-eq[i][k],-I(i,j,c,r),I(k,j,c,r)});
+       add({-eq[i][k],-O(i,j,c,r),O(k,j,c,r)});
+   }
+   for(int k=0;k<n;k++)if(k!=j&&eq[j][k]!=F&&ok(i,k))for(int c=0;c<2;c++)for(int r=2;r<cap[c];r++){
+       add({-eq[j][k],-I(i,j,c,r),I(i,k,c,r)});
+       add({-eq[j][k],-O(i,j,c,r),O(i,k,c,r)});
+   }
+ }
+}
+void paths(){
+ for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(ok(i,j))
+ for(int k=0;k<n;k++)if(ok(i,j,k))for(int l=0;l<n;l++)if(ok(i,j,l)&&ok(i,k,l)&&ok(j,k,l)&&local4(i,j,k,l,2)){
+    int a=L[i][j],b=L[j][k],d=L[k][l];
+    int x=s[i][j][k],y=s[i][j][l],z=s[i][k][l],w=s[j][k][l];
+    for(int c=0;c<2;c++){
+      int u=c?-1:1;
+      add({-a,-b,-d,-u*x,u*y,-u*z});add({-a,-b,-d,-u*x,u*z,-u*w});
+      add({-a,-b,-d,-u*x,-u*w,A[i][k][l][c]});
+      add({-A[i][j][k][c],-d,-u*w,-W[i][l][1-c]});
+    }
+    add({-A[i][j][k][0],-d,-w,U[i][k][l]});
+    add({-U[i][j][k],-d,-w,V[i][l]});
+ }
+}
+int shape[2][N][6][5];
+int pin(int d,int a,int r,int e){return (r>=6||e>=5)?F:shape[d][a][r][e];}
+void young(){
+ for(int d=0;d<2;d++){
+  auto edge=[&](int i,int j){return d?L[j][i]:L[i][j];};
+  auto rnk=[&](int i,int j,int c,int r){return d?O(j,i,c,r):I(i,j,c,r);};
+  for(int i=0;i<n;i++)for(int r=1;r<6;r++)for(int e=1;e<5;e++){
+      int a=shape[d][i][r][e]=fresh();
+      if(r>1)add({-a,pin(d,i,r-1,e)});
+      if(e>1)add({-a,pin(d,i,r,e-1)});
+      if(d?en[i]:st[i]){
+         if(e==4)add({-a});
+         if(r==2&&e==1)add({a});
+      }
+      if(d?st[i]:en[i]){
+         if(r==5&&e==1)add({a});
+      }
+      if(r==4&&e==3)add({-a,d?-before[i]:-after[i]});
+  }
+  for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(i!=j){
+    if(eq[i][j]!=F)for(int r=1;r<6;r++)for(int e=1;e<5;e++)add({-eq[i][j],-pin(d,i,r,e),pin(d,j,r,e)});
+    int b=edge(i,j);if(b==F)continue;
+    for(int r=1;r<6;r++)for(int e=1;e<5;e++){
+       add({-rnk(i,j,0,r),-rnk(i,j,1,e),pin(d,j,r,e)});
+       add({-b,-pin(d,i,r,e),rnk(i,j,0,r+1),rnk(i,j,1,e+1)});
+       if(e==1)add({-rnk(i,j,0,r+1),pin(d,i,r,1)});
+       if(r==1)add({-rnk(i,j,1,e+1),pin(d,i,1,e)});
+    }
+  }
+ }
+ for(int i=0;i<n;i++)for(int r=1;r<6;r++)for(int e=1;e<5;e++)
+   add({-pin(0,i,r,e),-pin(1,i,6-r,5-e)});
+}
+
+int has[N][2][34];
+int tag(int i,int d,int code){
+ int &r=has[i][d][code]; if(!r){
+   r=fresh();int h=code/10,a=code%10;
+   int a0=pin(d,i,1,h),a1=pin(d,i,1,h+1);
+   int b0=pin(d,i,2,a),b1=pin(d,i,2,a+1);
+   add({-r,a0});add({-r,-a1});add({-r,b0});add({-r,-b1});
+   add({r,-a0,a1,-b0,b1});
+ }
+ return r;
+}
+
+void edge(){
+ for(int i=0;i<n;i++){
+    before[i]=fresh();after[i]=fresh();
+    for(int j=0;j<n;j++){
+       if(en[j])add({-L[j][i],before[i]});
+       if(st[j])add({-L[i][j],after[i]});
+    }
+ }
+ for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(ok(i,j)){
+     add({-before[i],-O(i,j,0,4),I(i,j,1,3)});
+     add({-after[j],-I(i,j,0,4),O(i,j,1,3)});
+ }
+}
+
+int types[]={11,21,22,31,32,33};
+void price(int d,int total){
+ vector<int> used,again;
+ int root=d?p:x;
+ for(int h:types){
+   vector<int> z;
+   for(int i=0;i<K;i++){
+      int v=path0[i][5*d];
+      z.push_back(tag(v,d,h));
+      again.push_back(both(both(tag(v,d,h),tag(root,d,h)),-eq[v][root]));
+   }
+   used.push_back(any(z));
+ }
+ row(again);
+ for(int m=0;m<64;m++){
+    int nt=__builtin_popcount(m);
+    if(nt==total)continue;
+    vector<int> z;
+    for(int i=0;i<6;i++)z.push_back((m>>i&1)?-used[i]:used[i]);
+    row(z);
+ }
+ for(int i=0;i<K;i++){
+   int v=path0[i][5*d];
+   vector<int> z;for(int h:types)z.push_back(tag(v,d,h));row(z);
+   if(!d||two||i==0)add({-tag(v,d,11)});
+ }
+}
+void prices(){
+ vector<int> actual;
+ for(int i=0;i<K;i++){
+   int e=path0[i][5];
+   add({-L[p][e]});actual.push_back(eq[e][p]);
+   for(int j=0;j<K;j++)if(i!=j)add({-eq[e][path0[j][5]]});
+ }
+ row(actual);
+ price(0,countL);price(1,countR);
+ for(int i=0;i<K;i++)for(int j=0;j<K;j++){
+    int a=path0[i][0],b=path0[j][5];
+    add({-tag(b,1,11),-L[b][a]});
+ }
+}
+void paircuts(){
+ for(int i=0;i<K;i++){
+   auto &r=path0[i];
+   int a=r[0],b=r[1],c=r[2],z=r[3],q=r[4],e=r[5];
+   add({V[a][e]});
+   for(int g=0;g<6;g++)if(r[g]>=0)
+     for(int j=g+1;j<6;j++)if(r[j]>=0)
+       for(int k=j+1;k<6;k++)if(r[k]>=0)add({s[r[g]][r[j]][r[k]]});
+   if(width>=4){add({O(a,b,0,5)});add({I(q,e,0,5)});}
+   for(int j=0;j<K;j++)if(j!=i){
+     auto &t=path0[j];
+     int l=t[0],f=t[5];
+     for(int h:types){
+       if(i<j)add({-tag(a,0,h),-tag(l,0,h),I(a,l,0,3)});
+       if(ok(e,f))add({-tag(e,1,h),-tag(f,1,h),-L[e][f],O(e,f,0,3)});
+     }
+     if(i<j)for(int k=1;k<=5;k++){
+       if(ok(e,f)&&ok(l,e))add({-I(a,l,0,k),-L[l][e],-O(e,f,0,max(1,5-k))});
+       if(ok(f,e)&&k<=5)add({-I(a,l,0,k),-O(f,e,0,6-k)});
+     }
+     if(width>=4){
+       int u=t[1],v=t[4];
+       int h=I(a,b,1,4),g=O(q,e,1,4);
+       add({-h,-eq[b][l]});add({-g,-eq[q][f]});
+       if(i<j)add({-h,-I(l,u,1,4),L[b][u]});
+       add({-g,-O(v,f,1,4),-L[e][f],L[q][v]});
+       if(width==6){
+          if(ok(b,u,t[2]))add({-h,-L[b][u],-s[b][u][t[2]]});
+          if(ok(t[3],v,q))add({-g,-L[v][q],-s[t[3]][v][q]});
+          for(int k=1;k<=4;k++)
+             add({-eq[r[k]][t[k]],-s[r[k-1]][r[k]][t[k+1]],-s[t[k-1]][t[k]][r[k+1]]});
+       }
+     }
+   }
+ }
+}
+void limits(){
+ prices();paircuts();
+ for(int i=1;i<K;i++){
+    auto &r=path0[i];
+    for(int j:r)if(j>=0)for(int a:path0[0])if(a>=0&&a!=q0)add({-s[a][q0][j]});
+ }
+ if(two){
+    add({eq[path0[K-1][5]][p]});
+    for(int i=0;i<K-1;i++)for(int h:path0[i])if(h>=0)
+       for(int j:path0[K-1])if(j>=0&&j!=r0)add({-s[h][r0][j]});
+ }
+ for(int i=1;i<K-(int)two;i++)for(int j:path0[i])if(j>=0)add({-L[j][r0],s[q0][j][r0]});
+}
+
+// d=2, additions after detached.py §4096. H=q0, Y=r0.
+void extras(){
+ assert(two && width==6 && K>=8);
+ if(mode&128 && countL==countR)
+    for(int a:types)for(int b:types)if(a>b)add({-tag(x,0,a),-tag(p,1,b)});
+ add({pin(1,q0,2,2)});
+ add({pin(0,r0,2,2)});
+ for(int i=0;i<K;i++){
+    auto &r=path0[i];
+    int a=r[0],b=r[1],c=r[2],d=r[3],z=r[4],e=r[5];
+    if(i){
+      add({I(q0,a,1,2)});add({I(b,c,1,3)});
+      for(int w=0;w<n;w++)if(ok(q0,w,a))add({-L[q0][w],-L[w][a],pin(0,a,1,3),s[q0][w][a]});
+      for(int j=1;j<K;j++)add({-tag(a,0,21),-L[path0[j][5]][a]});
+    }
+    if(i+1<K){
+      add({O(e,r0,1,2)});add({O(d,z,1,3)});
+      for(int w=0;w<n;w++)if(ok(e,w,r0))add({-L[e][w],-L[w][r0],pin(1,e,1,3),s[e][w][r0]});
+      for(int j=0;j<K-1;j++)add({-tag(e,1,21),-L[e][path0[j][0]]});
+    }
+    for(int j=i+1;j<K;j++){
+       auto &t=path0[j];
+       for(int h=0;h<5;h++)add({-eq[r[h]][t[h]],-eq[r[h+1]][t[h+1]]});
+    }
+ }
+}
+
+void predecessor(){
+ if(!(mode&256))return;
+ for(int i=1;i<K;i++){
+   vector<int> permit={eq[path0[i][5]][p]};
+   for(int d=0;d<2;d++){
+     if((mode&512)&&(d==1||!(mode&1024)))continue;
+     int root=d?p:x;
+     vector<int> avail;
+     for(int j=0;j<K;j++)if(j!=i){
+       int v=path0[j][5*d];
+       for(int h:types)avail.push_back(both(both(tag(v,d,h),tag(root,d,h)),-eq[v][root]));
+     }
+     permit.push_back(-any(avail));
+   }
+   for(int d=0;d<2;d++)for(int h:types){
+     vector<int> test=permit;
+     test.push_back(-tag(path0[i][5*d],d,h));
+     for(int j=0;j<K;j++)if(j!=i)test.push_back(tag(path0[j][5*d],d,h));
+     row(test);
+   }
+ }
+}
+
+
+void strengthen(){
+ for(int d=0;d<2;d++){
+   auto lt=[&](int a,int b){return d?L[b][a]:L[a][b];};
+   auto rs=[&](int a,int b,int c,int r){return d?O(b,a,c,r):I(a,b,c,r);};
+   auto os=[&](int a,int b,int c,int r){return d?I(b,a,c,r):O(a,b,c,r);};
+   auto pos=[&](int i,int h){return path0[d?K-1-i:i][d?5-h:h];};
+   int H=pos(0,5),Y=pos(K-1,0);
+   for(int i=0;i<K;i++){
+      int s=pos(i,0),b=pos(i,1),c=pos(i,2),e=pos(i,5);
+      if(i>0){
+         add({os(H,s,1,2)});
+         if(i+1<K){
+            add({os(H,s,0,2)});
+            // B(H) <= 2 forces all turns out of s,b positive.
+            add({pin(1-d,H,2,3),-os(s,b,1,2)});
+         }
+      }
+      for(int j=0;j<K;j++)if(i!=j){
+         int t=pos(j,0),u=pos(j,1),w=pos(j,2),f=pos(j,5);
+         if(lt(s,t)!=F){
+           for(int h:types)for(int g:types){
+              if(h/10>=g/10){
+                 int r=h%10>=g%10?3:2;
+                 add({-lt(s,t),-tag(s,d,h),-tag(t,d,g),rs(s,t,0,r)});
+              }
+           }
+           if(lt(t,e)!=F){
+               // stronger mixed overlap consequence
+               add({-lt(s,t),-lt(t,e),-rs(s,t,0,3),-lt(e,f),-os(e,f,0,2)});
+               add({-lt(s,t),-lt(t,e),-rs(s,t,0,3),-lt(f,e),-os(f,e,0,3)});
+           }
+         }
+         if(lt(e,t)!=F){
+            // A=1 forces I(e,t)=1
+            add({-lt(e,t),pin(d,t,2,2),-rs(e,t,0,2)});
+            add({-lt(e,t),pin(d,t,2,2),-pin(d,e,1,3)});
+            if(i>0)add({-lt(e,t),pin(d,t,2,2),-::s[H][e][t]});
+         }
+      }
+   }
+ }
+}
+
+// Both outer cups are isolated. The left and right barriers constrain
+// every interior cup and every visible intermediate chord.
+void shore(){
+ for(int d=0;d<2;d++){
+   auto pt=[&](int i,int h){return path0[d?K-1-i:i][d?5-h:h];};
+   auto lt=[&](int a,int b){return d?L[b][a]:L[a][b];};
+   auto D=[&](int a,int b,int r){return d?O(b,a,1,r):I(a,b,1,r);};
+   int H=pt(0,5),l=pt(0,4),prev=pt(0,3),far=pt(K-1,1);
+   for(int i=1;i<K-1;i++){
+      int a=pt(i,0),b=pt(i,1),c=pt(i,2),u=pt(i,3),z=pt(i,4),e=pt(i,5);
+      for(int j=0;j<6;j++)add({-s[prev][l][pt(i,j)]});
+      for(int j=0;j<5;j++){
+         add({-s[pt(0,j)][a][c]});
+         add({-s[pt(0,j)][b][c]});
+         if(j<4)add({-s[l][c][u],-s[pt(0,j)][l][c]});
+      }
+      add({s[l][c][u],D(c,u,3)});
+      add({s[l][c][u],s[c][u][far]});
+      for(int w=0;w<n;w++)if(lt(H,w)!=F&&lt(w,e)!=F){
+         add({-s[l][c][u],-lt(H,w),-lt(w,e),s[H][w][e]});
+      }
+   }
+ }
+}
+
+int main(int argc,char**argv){
+ assert(argc==4||argc==5);
+ char family=argv[1][0];
+ assert(family=='B'||family=='S'||family=='W');
+ if(argc==5)select_inputs(argv[4]);
+ setup(argv[2]);
+ out=fopen(argv[3],"w");assert(out);
+ fprintf(out,"p cnf %12d %12d\n",0,0);
+ if(emit())fprintf(out,"1 0\n");
+ order();
+ if(mode&8192)block[q0]=block[r0]=block[path0[K-1][5]]=0;
+ ranks();edge();young();limits();extras();predecessor();
+ if(family!='B')strengthen();
+ if(family=='W')shore();
+ paths();
+ assert(wanted.empty()||kept==wanted.size());
+ fseek(out,0,SEEK_SET);fprintf(out,"p cnf %12d %12d\n",nv,int(kept));fclose(out);
+}
