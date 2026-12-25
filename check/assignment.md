@@ -19,7 +19,7 @@ For each row in [the ledger](ledger.tsv), a geometric failure of the relevant st
 
 For the split rows, m is zero or one. Only the optional earlier record b, an isolated cup ending at an upper corner, is used. Some generator sources include other routines from a weaker bound. They are inactive on these keys. The [ledger](ledger.tsv) lists the parameters needed by this proof.
 
-For a single isolation and a≤b with a+b≥6, L,R are possible new isolated cups on the left or right. C,E are the two upper-chord alternatives of section 7. The last column records exclusions by the [low-end argument](details/wide.md). The Python column uses the letter followed by a,b. The C++ column uses L followed by a,b,6 and the mask 41217, 73985 or 8449 respectively for L, R or C.
+For a single isolation and a+b≥6, the values a=1 and b=1 are impossible by the count in section 7 of the [proof](proof.md) (Lemma 34 of the paper). So the table starts at a=2. For a≤b, L,R are possible new isolated cups on the left or right. C,E are the two upper-chord alternatives of section 7. The last column records exclusions by the [low-end argument](details/wide.md). The Python column uses the letter followed by a,b. The C++ column uses L followed by a,b,6 and the mask 41217, 73985 or 8449 respectively for L, R or C.
 
 | a + b | Python | C++ | Excluded |
 |---|---|---|---|
